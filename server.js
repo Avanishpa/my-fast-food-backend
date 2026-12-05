@@ -61,6 +61,8 @@
 
 const express = require('express');
 const cors = require('cors');
+const pool = require('./config/db');
+
 require('dotenv').config();
 
 const app = express();
@@ -77,7 +79,23 @@ const productRoutes = require('./routes/products');
 const salesRoutes = require('./routes/sales');
 const expenseRoutes = require('./routes/expenses');
 const dashboardRoutes = require('./routes/dashboard');
+app.get('/api/db-check', async (req, res) => {
+  try {
+    await pool.query('SELECT NOW()');
 
+    res.json({
+      success: true,
+      message: 'Database connected successfully!'
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: 'Database connection failed'
+    });
+  }
+});
 app.get('/', (req, res) => {
   res.json({
     success: true,
