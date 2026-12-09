@@ -22,7 +22,6 @@ import {
   ReceiptText,
   Search,
   ShoppingBag,
-  Sparkles,
   Trash2,
   TrendingUp,
   Upload,
@@ -324,8 +323,7 @@ function App() {
       {sidebarOpen && <button className="fixed inset-0 z-30 bg-slate-950/30 lg:hidden" aria-label="Close menu" onClick={() => setSidebarOpen(false)} />}
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-[258px] flex-col bg-[#101d2e] text-white transition-transform duration-200 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-[84px] items-center gap-3 px-7">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-orange-400 text-slate-950"><Sparkles size={21} strokeWidth={2.5} /></div>
-          <div><p className="text-[15px] font-bold tracking-wide">Biteboard</p><p className="mt-0.5 text-[11px] text-slate-400">RESTAURANT ADMIN</p></div>
+          <Brand />
           <button className="ml-auto rounded-lg p-2 text-slate-300 lg:hidden" onClick={() => setSidebarOpen(false)} aria-label="Close sidebar"><X size={18} /></button>
         </div>
         <div className="mx-5 mt-5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3">
@@ -389,6 +387,21 @@ function App() {
   )
 }
 
+function Brand() {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-[15px] bg-gradient-to-br from-amber-300 via-orange-400 to-orange-500 shadow-lg shadow-orange-950/25 ring-1 ring-white/15">
+        <span className="text-[16px] font-black leading-none tracking-[-.11em] text-[#17283c]">AS</span>
+        <span className="absolute bottom-1 right-1 h-1.5 w-1.5 rounded-full bg-white/90" />
+      </div>
+      <div className="min-w-0">
+        <p className="whitespace-nowrap text-[14px] font-extrabold uppercase tracking-[.055em] text-white"><span className="text-orange-300">AS</span> Fast Food</p>
+        <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[.16em] text-slate-400">Restaurant Admin</p>
+      </div>
+    </div>
+  )
+}
+
 function LoginScreen({ onSubmit, error, busy }: { onSubmit: (event: FormEvent<HTMLFormElement>) => void; error: string; busy: boolean }) {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101d2e] px-4 py-12">
@@ -397,7 +410,7 @@ function LoginScreen({ onSubmit, error, busy }: { onSubmit: (event: FormEvent<HT
       <div className="relative grid w-full max-w-[950px] overflow-hidden rounded-[26px] bg-white shadow-2xl shadow-black/30 md:grid-cols-[1fr_1.05fr]">
         <div className="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-[#17283c] p-10 text-white md:flex">
           <div className="absolute -right-20 top-28 h-72 w-72 rounded-full border border-white/[0.07]" /><div className="absolute -right-8 top-40 h-48 w-48 rounded-full border border-white/[0.07]" />
-          <div className="relative flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-orange-400 text-slate-950"><Sparkles size={20} /></div><div><p className="text-sm font-bold">Biteboard</p><p className="text-[10px] tracking-wider text-slate-400">RESTAURANT ADMIN</p></div></div>
+          <div className="relative"><Brand /></div>
           <div className="relative">
             <div className="mb-7 grid h-14 w-14 place-items-center rounded-2xl bg-white/[0.08] text-orange-300"><TrendingUp size={26} /></div>
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-orange-300">Your business, in focus</p>
@@ -407,6 +420,7 @@ function LoginScreen({ onSubmit, error, busy }: { onSubmit: (event: FormEvent<HT
           <p className="relative text-[11px] text-slate-500">Simple tools for a great service.</p>
         </div>
         <div className="px-7 py-10 sm:px-12 md:px-11 md:py-14">
+          <div className="mb-8 md:hidden"><Brand /></div>
           <div className="mb-9 md:mb-12"><p className="text-xs font-semibold uppercase tracking-[.18em] text-orange-600">Welcome back</p><h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">Sign in to your account</h2><p className="mt-2 text-sm text-slate-500">Enter your admin credentials to continue.</p></div>
           <form onSubmit={onSubmit} className="space-y-5">
             <label className="block"><span className="mb-2 block text-xs font-semibold text-slate-700">Email address</span><input name="email" type="email" autoComplete="username" required placeholder="admin@restaurant.com" className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-400/10" /></label>
