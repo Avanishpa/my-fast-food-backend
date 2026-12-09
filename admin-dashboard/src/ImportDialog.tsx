@@ -18,6 +18,12 @@ const instructions: Record<ImportKind, string> = {
   expenses: 'Required columns: title, amount. Optional: category, expense_type (regular/other), expense_date (YYYY-MM-DD), notes.',
 }
 
+const templateNotes: Record<ImportKind, string> = {
+  products: 'The downloaded workbook includes sample rows. Replace or remove them before importing your own data.',
+  sales: 'The downloaded workbook includes sample rows. Import Products first so the sample product names exist; replace or remove these rows before importing your own data.',
+  expenses: 'The downloaded workbook includes sample rows. Replace or remove them before importing your own data.',
+}
+
 type Props = {
   kind: ImportKind
   busy: boolean
@@ -61,7 +67,7 @@ export default function ImportDialog({ kind, busy, progress, result, error, onCl
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
           <p className="text-xs font-semibold text-slate-700">Excel column format</p>
           <p className="mt-1.5 text-xs leading-5 text-slate-500">{instructions[kind]}</p>
-          <p className="mt-2 text-[11px] leading-4 text-slate-500">The downloaded template contains headings only. Add your actual records in the rows below them before importing.</p>
+          <p className="mt-2 text-[11px] leading-4 text-slate-500">{templateNotes[kind]}</p>
           <button onClick={() => void getTemplate()} disabled={busy} className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-orange-700 hover:text-orange-800 disabled:opacity-50"><Download size={14} /> Download template</button>
           {templateError && <p role="alert" className="mt-2 text-[11px] text-red-600">{templateError}</p>}
         </div>
