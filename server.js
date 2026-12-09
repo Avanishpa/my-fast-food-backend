@@ -62,6 +62,7 @@
 const express = require('express');
 const cors = require('cors');
 const pool = require('./config/db');
+const path = require('path');
 
 require('dotenv').config();
 
@@ -73,6 +74,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'admin-dashboard', 'dist')));
 
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');

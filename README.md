@@ -1,8 +1,8 @@
 # My Fast Food Backend & Admin Dashboard
 
 The Express API is in the repository root. The standalone React, TypeScript, and
-Tailwind admin dashboard is in `admin-dashboard/`. Production uses
-`https://my-fast-food-backend.onrender.com` by default.
+Tailwind admin dashboard is in `admin-dashboard/`. The backend serves the
+production dashboard at `/` and continues to provide the API under `/api`.
 
 ## Run locally
 
@@ -43,4 +43,8 @@ VITE_API_URL=http://localhost:5000
 ```
 
 When deploying the dashboard, set the backend's `FRONTEND_URL` environment
-variable to the dashboard's exact origin.
+variable to the dashboard's exact origin only if hosting the dashboard
+separately. To serve it from the same Render service and domain, set the Render
+build command to `npm install && npm run build` and the start command to
+`npm start`. The backend's `/health` endpoint remains available for health
+checks; open the service root URL to reach the admin login.
