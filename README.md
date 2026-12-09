@@ -1,10 +1,18 @@
 # My Fast Food Backend & Admin Dashboard
 
 The Express API is in the repository root. The standalone React, TypeScript, and
-Tailwind admin dashboard is in `admin-dashboard/` and uses the deployed API by
-default (`https://my-fast-food-backend.onrender.com`).
+Tailwind admin dashboard is in `admin-dashboard/`. Production uses
+`https://my-fast-food-backend.onrender.com` by default.
 
-## Run the admin dashboard
+## Run locally
+
+```powershell
+# Start the API (it connects to the database configured in the root .env)
+npm install
+npm run dev
+```
+
+In another terminal:
 
 ```powershell
 cd admin-dashboard
@@ -12,8 +20,12 @@ npm install
 npm run dev
 ```
 
-Sign in with the administrator account created through the API. The dashboard
-uses the existing login, dashboard, products, sales, and expenses endpoints.
+The local dashboard proxies API requests to `http://localhost:5000`. Create the
+administrator once through the API's `/api/auth/setup` endpoint; its password
+is stored as a bcrypt hash in the `users` table. Sign in with that database
+account. Login checks the submitted email and password against that table.
+The dashboard uses the existing login, dashboard, products, sales, and expenses
+endpoints.
 
 Products, sales, and expenses support `.xlsx` imports. Each import dialog has
 an Excel template with the required column names. Sales rows require an
@@ -30,6 +42,5 @@ For example:
 VITE_API_URL=http://localhost:5000
 ```
 
-Local development proxies `/api` requests through Vite to the deployed backend
-to avoid browser CORS restrictions. When deploying the dashboard, set the
-backend's `FRONTEND_URL` environment variable to the dashboard's exact origin.
+When deploying the dashboard, set the backend's `FRONTEND_URL` environment
+variable to the dashboard's exact origin.
